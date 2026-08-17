@@ -1,6 +1,6 @@
 package  com.example.HelloWorld.services;
 
-import com.example.HelloWorld.model.User; // Fix import !
+import com.example.HelloWorld.model.UserDTO; // Fix import !
 // import org.springframework.context.annotation.Bean;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,7 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    public static List<User> ListOfUsers() {
+    public static List<UserDTO> ListOfUsers() {
         return UserRepository.getAllUsers();
     }
 

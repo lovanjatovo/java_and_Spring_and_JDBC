@@ -1,15 +1,13 @@
 package com.example.HelloWorld.model;
 
-import lombok.Builder;
+import lombok.AllArgsConstructor;
+
 import lombok.Data;
-import org.springframework.stereotype.Component;
 
 @Data
-@Builder
-@Component
+@AllArgsConstructor
 
 public class Tag {
     private String id;
     private String name;
-
 }

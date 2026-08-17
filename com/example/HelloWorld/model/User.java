@@ -1,39 +1,16 @@
 package com.example.HelloWorld.model;
 
-import lombok.Data;
-import org.springframework.stereotype.Component;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
-@Data
-@Component
 
-public class User {
-    private int id;
-    private String firstName;
-    private String lastName;
-    private String userName;
-    private String email;
-    private UserStatus status;
-    private List<Note> userNote;
-
-    public User() {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.userName = userName;
-        this.email = email;
-        this.status = status;
-        this.userNote = userNote;
+public class User extends UserDTO{
+    public User(int id, String firstName, String lastName, String userName, String email, UserStatus status) {
+        super(id, firstName, lastName, userName, email, status);
     }
+    private List<Note>userNote;
 
-    private boolean isEnabled(User me){
-        if ( me.getStatus() == UserStatus.NOT_ACTIVE){
-            return false;
-        }
-        return true;
-    }
+
 
     List<Note> searchNotesByTitle(String query){
         return userNote.stream().filter(n-> n.getTitle().toLowerCase().contains(query.toLowerCase())).collect(Collectors.toList());
@@ -65,5 +42,6 @@ public class User {
                                 .anyMatch(tag -> tagNames.contains(tag.getName())))
                 .collect(Collectors.toList());
     }
+
 
 }
