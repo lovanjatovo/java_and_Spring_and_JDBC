@@ -20,7 +20,6 @@ public class UserController {
         return user.getAllUsers();
     }
 
-
     @PostMapping("/users")
     public boolean createUser(){
         return true;
