@@ -11,10 +11,10 @@ import java.util.List;
 @AllArgsConstructor
 public class UserService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
     public static List<User> ListOfUsers() {
-        return UserRepository.allUsers();
+        return UserRepository.getAllUsers();
     }
 
 }

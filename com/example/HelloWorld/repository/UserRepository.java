@@ -18,7 +18,7 @@ public class UserRepository {
     private static final String user = "lovanjatovo";
     private static final String password = "jaune";
 
-    public static List<User> allUsers() {
+    public static List<User> getAllUsers() {
         List<User> users = new ArrayList<>();
         String sql = "SELECT * FROM users";
         try (Connection connection = DriverManager.getConnection(url, user, password);
@@ -39,19 +39,6 @@ public class UserRepository {
         err.getSQLState();
         }
         return users;
-    }
-
-    public static boolean addUser(){
-        String sql = "INSERT INTO users () VALUES ()";
-        public Connection getConnection(){
-        try{
-            Connection connection;
-            return DriverManager.getConnection(
-            "jdbc:postgresql://localhost:5432/spring"
-            ,"lovanjatovo","jaune");
-        }catch(SQLException e){
-        System.out.println("Error with the connection " + e);
-    }
     }
 }
 

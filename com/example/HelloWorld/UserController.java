@@ -1,6 +1,7 @@
 package com.example.HelloWorld;
 
 import com.example.HelloWorld.model.User;
+import com.example.HelloWorld.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.*;
@@ -11,11 +12,12 @@ import java.util.List;
 @SpringBootApplication  // assemble le @EnableAutoApplication / @SpringBootApplicationn et @ComponentScan { @RestController / @Service / @Repository }
 @RestController
 public class UserController {
-    private final UserService userService;
+    private final UserRepository user;
 
+    // pour afficher les users sans leurs notes , on utilise DTO : un objet simplifie de User (user sans note ou sans email par exemple)
     @GetMapping("/users")
     public List<User> listOfUsers(){
-        return userService.listOfUsers();
+        return user.getAllUsers();
     }
 
 
