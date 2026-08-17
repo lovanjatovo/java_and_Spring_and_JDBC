@@ -20,6 +20,7 @@ public class UserController {
         return user.getAllUsers();
     }
 
+    /*
     @PostMapping("/users")
     public boolean createUser(){
         return true;
@@ -42,5 +43,6 @@ public class UserController {
     public boolean deleteUser(){
         return true;
     }
+     */
 }
 
